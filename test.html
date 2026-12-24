@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Einbürgerungstest Türkçe: Almanya Vatandaşlık Sınavı Soruları</title><meta name="description" content="Almanya vatandaşlık sınavı (Einbürgerungstest) örnek soruları: resmî Almanca sorular Türkçe çeviriyle. Ücretsiz alıştırma testi.">
+<meta property="og:title" content="Einbürgerungstest Türkçe: Almanya Vatandaşlık Sınavı Soruları"><meta property="og:description" content="Almanya vatandaşlık sınavı (Einbürgerungstest) örnek soruları: resmî Almanca sorular Türkçe çeviriyle. Ücretsiz alıştırma testi."><meta property="og:type" content="website"><meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary"><meta name="robots" content="index,follow"><link rel="canonical" href="https://repo-m.github.io/araclar/test.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Einbürgerungstest nedir?","acceptedAnswer":{"@type":"Answer","text":"Almanya'da vatandaşlık başvurusu kapsamında istenen, Almanya'nın hukuk ve toplum düzeni, yaşam koşulları hakkındaki çoktan seçmeli sınavdır."}},{"@type":"Question","name":"Sorular nereden alınmıştır?","acceptedAnswer":{"@type":"Answer","text":"Alıştırma soruları resmî soru kataloğunu esas alır; Almanca asıl metin yanında Türkçe çeviri sunulur. Çeviriler yardımcı amaçlıdır, sınav Almancadır."}},{"@type":"Question","name":"Bu test gerçek sınavın yerine geçer mi?","acceptedAnswer":{"@type":"Answer","text":"Hayır. Yalnızca alıştırma içindir. Güncel sınav koşulları için ilgili yabancılar veya vatandaşlık dairesine başvurun."}},{"@type":"Question","name":"İlerlemem kaydediliyor mu?","acceptedAnswer":{"@type":"Answer","text":"Bu sayfa herhangi bir veri toplamaz; sonuçlarınız sunucuya gönderilmez."}}]}</script><link rel="stylesheet" href="style.css"></head><body>
+<header><nav aria-label="Araçlar"><a href="index.html">Ana sayfa</a><a href="maas.html">Almanya net maaş</a><a href="kira.html">Kira artışı</a><a href="test.html" aria-current="page">Vatandaşlık testi</a></nav></header><main>
+<h1>Einbürgerungstest: alıştırma</h1>
+<div class="card warn"><b>Alıştırma testi.</b> Resmî katalogdaki 300 genel soru ve Berlin eyaleti için 10 soru. Almanca sorular resmî katalogdan aynen alınmıştır (<a href="https://www.gesetze-im-internet.de/einbtestv/anlage_1.html">EinbTestV Anlage 1</a>). Türkçe çeviri ve doğru cevap işaretleri resmî değildir; bilgi amaçlıdır ve bir anadili Türkçe olan kişi tarafından kontrol edilmelidir. Gerçek sınav için resmî katalog ve BAMF'a bakın.</div>
+<div class="card" id="q">
+<h2>Test türü seçin</h2>
+<button id="m-exam">Sınav gibi: 30 genel + 3 Berlin sorusu (17 doğru = geçer)</button>
+<button id="m-r30" class="alt">Rastgele 30 genel soru</button>
+<button id="m-all" class="alt">Tüm sorular sırayla (300 + 10)</button>
+<p><small>Sorular ilk seçimde yüklenir (yaklaşık 135 KB).</small></p>
+</div>
+<script src="quiz-logic.js"></script>
+<script>
+var Q=[],i=0,ok=0,mode='',box=document.getElementById('q');
+function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
+function menu(){location.reload()}
+function start(m){
+ mode=m;box.innerHTML='<p>Yükleniyor...</p>';
+ var s=document.createElement('script');s.src='quiz-data.js';
+ s.onload=function(){Q=QuizLogic.pick(window.QUIZ,m);i=0;ok=0;show()};
+ s.onerror=function(){box.innerHTML='<p>Sorular yüklenemedi. Sayfayı yenileyin.</p><button id="a">Yenile</button>';document.getElementById('a').onclick=menu};
+ document.head.appendChild(s);
+}
+['exam','r30','all'].forEach(function(m){document.getElementById('m-'+m).onclick=function(){start(m)}});
+function show(){
+ if(i>=Q.length){var pass=(mode==='exam')?'<p><b>'+(ok>=QuizLogic.PASS?'Geçtiniz':'Geçemediniz')+'</b> (geçmek için '+QuizLogic.PASS+' doğru gerekir)</p>':'';
+  box.innerHTML='<h2>Sonuç: '+ok+' / '+Q.length+'</h2>'+pass+'<button id="a">Yeni test</button>';document.getElementById('a').onclick=menu;return}
+ var q=Q[i],tag=q.s==='BE'?' (Berlin)':'';
+ var im=(q.img||[]).map(function(u,k){return '<img src="'+u+'" alt="Soru görseli '+(k+1)+'" loading="lazy" style="max-width:100%;height:auto;'+(q.img.length>1?'max-width:22%;margin:2px;':'')+'">'}).join('');
+ box.innerHTML='<small>Soru '+(i+1)+' / '+Q.length+tag+'</small><h2>'+esc(q.tr)+'</h2><span class="de" lang="de">'+esc(q.de)+'</span><div>'+im+'</div><div id="o"></div><div id="nt" class="note" hidden></div><button id="nx" hidden>'+(i+1<Q.length?'Sonraki':'Sonucu gör')+'</button>';
+ q.ade.forEach(function(a,k){var b=document.createElement('button');b.className='ans';b.appendChild(document.createTextNode(q.atr[k]));var d=document.createElement('span');d.className='de';d.lang='de';d.textContent=a===q.atr[k]?'':a;b.appendChild(d);
+  b.onclick=function(){var bs=document.querySelectorAll('.ans');bs.forEach(function(x){x.disabled=true});bs[q.c].classList.add('ok');if(k!==q.c)b.classList.add('bad');else ok++;
+   if(q.nt){var n=document.getElementById('nt');n.textContent=q.nt;n.hidden=false}
+   var n2=document.getElementById('nx');n2.hidden=false;n2.focus();n2.onclick=function(){i++;show()}};
+  document.getElementById('o').appendChild(b)});
+}
+</script>
+<section class="faq" aria-labelledby="sss"><h2 id="sss">Sık sorulan sorular</h2><details><summary>Einbürgerungstest nedir?</summary><p>Almanya'da vatandaşlık başvurusu kapsamında istenen, Almanya'nın hukuk ve toplum düzeni, yaşam koşulları hakkındaki çoktan seçmeli sınavdır.</p></details><details><summary>Sorular nereden alınmıştır?</summary><p>Alıştırma soruları resmî soru kataloğunu esas alır; Almanca asıl metin yanında Türkçe çeviri sunulur. Çeviriler yardımcı amaçlıdır, sınav Almancadır.</p></details><details><summary>Bu test gerçek sınavın yerine geçer mi?</summary><p>Hayır. Yalnızca alıştırma içindir. Güncel sınav koşulları için ilgili yabancılar veya vatandaşlık dairesine başvurun.</p></details><details><summary>İlerlemem kaydediliyor mu?</summary><p>Bu sayfa herhangi bir veri toplamaz; sonuçlarınız sunucuya gönderilmez.</p></details></section></main><footer><small>Ücretsiz, reklamsız, veri toplamaz (hesaplar tarayıcınızda yapılır). Tüm içerik bilgi amaçlıdır; hukuki, mali veya vergi danışmanlığı değildir.</small></footer></body></html>
