@@ -1,4 +1,2 @@
 User-agent: *
-Allow: /
-
-Sitemap: https://repo-m.github.io/araclar/sitemap.xml
+Disallow: /
